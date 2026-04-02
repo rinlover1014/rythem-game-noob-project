@@ -1,2 +1,2 @@
-# rythem-game-noob-project
+# rythem-game-project
 our first made game wow!!
