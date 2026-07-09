@@ -96,6 +96,8 @@ elif diff <= 300:
 else:
     continue
 
+    git fetch origin
+git switch judgment
     
     pygame.display.flip()
 
