@@ -14,6 +14,29 @@ clock = pygame.time.Clock()
 WHITE = (255, 255, 255)
 RED = (255, 100, 100)
 
+#레인 위치
+notes = [
+    (1000, 0),
+    (1500, 1),
+    (2000, 2),
+    (2500, 3),
+]
+lane_x = [40, 130, 220, 310]
+
+#입력 키
+keys = {
+    pygame.K_d: 0,
+    pygame.K_f: 1,
+    pygame.K_j: 2,
+    pygame.K_k: 3,
+}
+
+#레인 모형
+for note_time, lane in notes:
+    time_diff = (note_time - current_time) / 1000
+    y = hit_line_y - time_diff * note_speed
+    pygame.draw.rect(screen, RED, (lane_x[lane], y, 40, 20))
+
 # 노트 설정
 notes = [1000, 2000, 3000, 4000]  # ms (노트 등장 시간)
 note_speed = 300  # px/sec
@@ -60,6 +83,20 @@ while running:
     # 판정선
     pygame.draw.line(screen, WHITE, (0, hit_line_y), (WIDTH, hit_line_y), 2)
 
+    #판정
+    diff = abs(current_time - note_time)
+if diff <= 50:
+    print("PERFECT")
+elif diff <= 100:
+    print("GREAT")
+elif diff <= 200:
+    print("GOOD")
+elif diff <= 300:
+    print("BAD")
+else:
+    continue
+
+    
     pygame.display.flip()
 
 pygame.quit()
